@@ -21,6 +21,26 @@ function Loader() {
       pointerY = event.clientY;
     };
 
+    let handoffTicker = null;
+    let moveDotX = null;
+    let moveDotY = null;
+
+    const updateDotPosition = () => {
+      const svg = loader.querySelector(".loader-svg");
+      const matrix = svg?.getScreenCTM();
+
+      if (!matrix) return;
+
+      const point = svg.createSVGPoint();
+      point.x = pointerX;
+      point.y = pointerY;
+
+      const localPoint = point.matrixTransform(matrix.inverse());
+
+      moveDotX(localPoint.x - 142);
+      moveDotY(localPoint.y - 89);
+    };
+
     window.addEventListener("pointermove", trackPointer);
 
     const ctx = gsap.context(() => {
@@ -82,12 +102,13 @@ function Loader() {
       });
 
       
+      
       // Hold the completed logo briefly
       tl.to({}, { duration: 0.45 });
 
-      // Fade out JA while the dot moves to the pointer
       tl.addLabel("cursor-handoff");
 
+      // Fade out JA
       tl.to(
         ".logo-strokes",
         {
@@ -98,59 +119,50 @@ function Loader() {
         "cursor-handoff"
       );
 
-      
-      tl.to(
-        "#logo-dot",
-        {
-          x: () => {
-            const svg = loader.querySelector(".loader-svg");
-            const point = svg.createSVGPoint();
+      // Start continuously tracking the mouse
+      tl.call(() => {
+        const dot = loader.querySelector("#logo-dot");
 
-            point.x = pointerX;
-            point.y = pointerY;
+        moveDotX = gsap.quickTo(dot, "x", {
+          duration: 0.5,
+          ease: "power2.out",
+        });
 
-            const localPoint = point.matrixTransform(
-              svg.getScreenCTM().inverse()
-            );
+        moveDotY = gsap.quickTo(dot, "y", {
+          duration: 0.5,
+          ease: "power2.out",
+        });
 
-            // The dot's original SVG coordinates
-            return localPoint.x - 142;
-          },
+        handoffTicker = updateDotPosition;
+        gsap.ticker.add(handoffTicker);
+      }, null, "cursor-handoff");
 
-          y: () => {
-            const svg = loader.querySelector(".loader-svg");
-            const point = svg.createSVGPoint();
-
-            point.x = pointerX;
-            point.y = pointerY;
-
-            const localPoint = point.matrixTransform(
-              svg.getScreenCTM().inverse()
-            );
-
-            // The dot's original SVG coordinates
-            return localPoint.y - 89;
-          },
-
-          duration: 0.65,
-          ease: "power2.inOut",
+      // Keep following the mouse during the handoff
+      tl.to({}, {
+        duration: 0.65,
+        onComplete: () => {
+          if (handoffTicker) {
+            gsap.ticker.remove(handoffTicker);
+            handoffTicker = null;
+          }
         },
-        "cursor-handoff"
-      );
+      }, "cursor-handoff");
 
-
-      // The dot stays at the pointer while the overlay fades.
-      // The custom cursor appears when this tween completes.
+      // Fade out the loader
       tl.to(loader, {
         autoAlpha: 0,
         duration: 0.35,
         ease: "power2.inOut",
       });
-
     });
 
     return () => {
       ctx.revert();
+
+      if (handoffTicker) {
+        gsap.ticker.remove(handoffTicker);
+      }
+
       window.removeEventListener("pointermove", trackPointer);
       document.body.classList.remove("intro-playing");
     };

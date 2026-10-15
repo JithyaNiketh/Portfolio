@@ -3,8 +3,8 @@ import "./Sidebar.css";
 
 const navItems = [
   { label: "ABOUT", id: "about" },
-  { label: "PROJECTS", id: "projects" },
   { label: "EXPERIENCE", id: "experience" },
+  { label: "PROJECTS", id: "projects" },
   { label: "SKILLS", id: "skills" },
   { label: "CONTACT", id: "contact" },
 ];
