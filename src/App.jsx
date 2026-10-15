@@ -6,6 +6,7 @@ import Experience from "./sections/Experience/Experience";
 import Skills from "./sections/Skills/Skills";
 import Contact from "./sections/Contact/Contact";
 import Loader from "./components/Loader/Loader";
+import CustomCursor from "./components/CustomCursor/CustomCursor";
 
 import { useEffect } from "react";
 import { initScrollReveal } from "./utils/scrollReveal";
@@ -18,6 +19,7 @@ function App() {
   return (
     <>
       <Loader />
+      <CustomCursor />
 
       <div className="home-content">
         <Layout>
