@@ -5,10 +5,12 @@
   border: 1px solid var(--border);
   border-radius: 8px;
   transition: border-color 0.2s ease;
+  cursor: pointer;
 }
 
 .project-card:hover {
   border-color: var(--accent);
+  cursor: pointer;
 }
 
 .project-card-top {
@@ -68,4 +70,19 @@
   margin: 0px;
   color: var(--text-secondary);
   font-size: 12px;
+}
+
+.project-card:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.project-card-arrow {
+  color: var(--accent);
+  font-size: 20px;
+  transition: transform 0.2s ease;
+}
+
+.project-card:hover .project-card-arrow {
+  transform: translate(3px, -3px);
 }

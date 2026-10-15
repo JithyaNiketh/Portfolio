@@ -33,8 +33,7 @@ function About() {
           <p>
             Outside of work, I'm drawn to video games,
             motorcycles, music, and the occasional tv show binge. 
-            And I'm always learning something new, whether it's work related or just for fun. <br/>
-            “A jack of all trades is a master of none, but oftentimes better than a master of one.”
+            And I'm always learning something new, whether it's work related or just fon fun, trying to be the jack of all trades. 
           </p>
         </article>
       </div>

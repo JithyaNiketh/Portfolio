@@ -8,11 +8,12 @@
   position: fixed;
   top: 0;
   left: 0;
-  z-index: 99999;
+  z-index: 100001;
   pointer-events: none;
   transform: translate(-50%, -50%);
   will-change: transform;
   transition: opacity 0.3s ease, visibility 0.3s ease;
+  pointer-events: none;
 }
 
 .custom-cursor-dot {
