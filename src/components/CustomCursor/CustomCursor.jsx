@@ -65,6 +65,30 @@ export default function CustomCursor() {
         "custom-cursor-enabled"
       );
     };
+
+    const loader = document.querySelector(".site-loader");
+
+    if (loader) {
+    const observer = new MutationObserver(() => {
+        const isHidden =
+        getComputedStyle(loader).opacity === "0" ||
+        getComputedStyle(loader).visibility === "hidden" ||
+        getComputedStyle(loader).display === "none";
+
+        document.body.classList.toggle("intro-playing", !isHidden);
+    });
+
+    observer.observe(loader, {
+        attributes: true,
+        attributeFilter: ["style", "class"],
+    });
+
+    return () => {
+        observer.disconnect();
+
+        document.body.classList.remove("intro-playing");
+    };
+    }
   }, []);
 
   return (
