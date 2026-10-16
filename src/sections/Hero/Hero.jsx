@@ -2,8 +2,8 @@ import "./Hero.css";
 
 function Hero() {
   return (
-    <section id="home" className="page-section hero-section" data-reveal>
-      <div className="hero-title" data-reveal>
+    <section id="home" className="page-section hero-section">
+      <div className="hero-title">
         <span className="hero-eyebrow">
           FRONTEND DEVELOPER
         </span>

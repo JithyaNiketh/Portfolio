@@ -4,14 +4,13 @@ import "./About.css";
 
 function About() {
   return (
-    <section id="about" className="page-section about-section" data-reveal> 
+    <section id="about" className="page-section about-section" > 
       <SectionTitle
         number="01 / ABOUT"
         title="A little about me."
-        data-reveal
       />
 
-      <div className="about-grid" data-reveal>
+      <div className="about-grid">
         <article className="about-block">
           <span className="about-label">PROFESSIONALLY</span>
 
