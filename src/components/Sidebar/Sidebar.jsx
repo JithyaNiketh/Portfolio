@@ -1,4 +1,5 @@
 
+import { useLenis } from "lenis/react";
 import "./Sidebar.css";
 
 const navItems = [
@@ -10,9 +11,31 @@ const navItems = [
 ];
 
 function Sidebar() {
+  const lenis = useLenis();
+
+  const scrollToSection = (event, id) => {
+    event.preventDefault();
+
+    if (lenis) {
+      lenis.scrollTo(document.getElementById(id), {
+        duration: 1.5,
+        offset: -24,
+      });
+    } else {
+      document.getElementById(id)?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }
+  };
+
   return (
     <aside className="sidebar">
-      <a href="#home" className="sidebar-logo">
+      <a
+        href="#home"
+        className="sidebar-logo"
+        onClick={(event) => scrollToSection(event, "home")}
+      >
         JA.
       </a>
 
@@ -25,12 +48,11 @@ function Sidebar() {
       </nav>
 
       <div className="sidebar-footer">
-
         <a
           className="resume-link"
-          href="/resume.pdf"
+          href={`${import.meta.env.BASE_URL}Jithya_Atluri.pdf`}
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
         >
           View Resume ↗
         </a>

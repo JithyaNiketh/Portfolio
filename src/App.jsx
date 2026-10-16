@@ -9,12 +9,10 @@ import Loader from "./components/Loader/Loader";
 import CustomCursor from "./components/CustomCursor/CustomCursor";
 
 import { useEffect } from "react";
-import { initScrollReveal } from "./utils/scrollReveal";
+import { useLenis } from "lenis/react";
+
 
 function App() {
-  useEffect(() => {
-    return initScrollReveal();
-  }, []);
 
   return (
     <>

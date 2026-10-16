@@ -16,7 +16,10 @@ createRoot(document.getElementById("root")).render(
         lerp: 0.1,
         smoothWheel: true,
         wheelMultiplier: 1,
+        anchors: true,
+        respectReducedMotion: false,
       }}
+      
     >
       <App />
     </ReactLenis>
