@@ -23,7 +23,6 @@ function Contact() {
 
       <footer className="site-footer">
         <span>Made with love and lots of coffee. </span>
-        <a href="#home">Back to top ↑</a>
       </footer>
     </section>
   );

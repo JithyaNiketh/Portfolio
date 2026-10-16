@@ -1,87 +1,204 @@
 
-.sidebar {
+.corner-nav {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 240px;
-  height: 100vh;
-  padding: 40px 28px;
-  display: flex;
-  flex-direction: column;
-  background: var(--surface);
-  border-right: 1px solid var(--border);
+  top: 40px;
+  right: 48px;
   z-index: 100;
-}
-
-.sidebar-logo {
-  color: #B6A0FF;
-  font-size: 78px;
-  font-weight: 100;
-  text-decoration: none;
-  letter-spacing: -2px;
-}
-
-.sidebar-nav {
   display: flex;
   flex-direction: column;
+  align-items: flex-end;
   gap: 24px;
-  margin-top: 90px;
 }
 
-.sidebar-nav a,
-.sidebar-socials a {
+.corner-nav a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
   color: var(--text-primary);
   text-decoration: none;
-  font-size: 16px;
+  font-family: "Montserrat", sans-serif;
+  font-size: 14px;
   font-weight: 300;
-  transition: color 0.2s ease;
+  letter-spacing: 0.2px;
+  transition: color 0.25s ease;
 }
 
-.sidebar-nav a:hover,
-.sidebar-socials a:hover,
-.resume-link:hover {
+.corner-nav a::before {
+  content: "";
+  width: 10px;
+  height: 1px;
+  flex-shrink: 0;
+  background: currentColor;
+  transition: background-color 0.25s ease;
+}
+
+.corner-nav a::after {
+  content: "";
+  position: absolute;
+  left: 3px; /* tip lands at ~10px, the end of the line */
+  top: 50%;
+  box-sizing: border-box;
+  width: 6px;
+  height: 6px;
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+  opacity: 0;
+  transform: translateY(-50%) rotate(45deg) scale(0.7);
+  transform-origin: center;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.corner-nav a:hover {
   color: var(--accent);
 }
 
-.sidebar-footer {
-  margin-top: auto;
+.corner-nav a:hover::before {
+  background: var(--accent);
+}
+
+.corner-nav a:hover::after {
+  opacity: 1;
+  transform: translateY(-50%) rotate(45deg) scale(1);
+}
+
+.corner-socials {
+  position: fixed;
+  left: 36px;
+  bottom: 32px;
+  z-index: 100;
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  align-items: center;
+  gap: 20px;
 }
 
-.sidebar-socials {
+.corner-socials a {
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  transition:
+    color 0.25s ease,
+    transform 0.25s ease;
 }
 
-.resume-link {
+.corner-socials a:hover {
   color: var(--accent);
-  text-decoration: none;
-  font-size: 14px;
+  transform: translateY(-3px);
+}
+
+.corner-socials svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+.back-to-top {
+  position: fixed;
+  right: 48px;
+  bottom: 32px;
+  z-index: 100;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 0;
+  border: none;
+  background: transparent;
+
+  color: var(--text-secondary);
+  font-family: "Montserrat", sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 1.5px;
+
+  cursor: pointer;
+
+  opacity: 0;
+  animation: backToTopFadeIn 0.3s ease forwards;
+
+  transition: color 0.25s ease;
+}
+
+.back-to-top svg {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.25s ease;
+}
+
+.back-to-top:hover {
+  color: var(--accent);
+}
+
+.back-to-top:hover svg {
+  transform: translateY(-3px);
+}
+
+@keyframes backToTopFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @media (max-width: 768px) {
-  .sidebar {
-    position: relative;
-    width: 100%;
-    height: auto;
-    padding: 20px;
-    gap: 22px;
-    border-right: none;
-    border-bottom: 1px solid var(--border);
+  .corner-nav {
+    top: 24px;
+    right: 20px;
+    gap: 18px;
   }
 
-  .sidebar-nav {
-    flex-direction: row;
-    flex-wrap: wrap;
+  .corner-nav a {
+    font-size: 12px;
+  }
+
+  .corner-socials {
+    left: 18px;
+    bottom: 24px;
+    gap: 18px;
+  }
+
+  .corner-socials svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .back-to-top {
+    right: 20px;
+    bottom: 24px;
+    font-size: 9px;
+    gap: 7px;
+  }
+
+  .back-to-top svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+@media (max-width: 420px) {
+  .corner-nav {
+    top: 20px;
+    right: 16px;
+    gap: 14px;
+  }
+
+  .corner-nav a {
+    font-size: 11px;
+  }
+
+  .corner-socials {
+    left: 14px;
+    bottom: 18px;
     gap: 16px;
-    margin-top: 0;
-  }
-
-  .sidebar-footer {
-    margin-top: 0;
-    gap: 12px;
   }
 }
