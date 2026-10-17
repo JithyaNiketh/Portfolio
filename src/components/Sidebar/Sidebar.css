@@ -80,14 +80,13 @@
   align-items: center;
   justify-content: center;
   color: var(--text-secondary);
-  transition:
-    color 0.25s ease,
-    transform 0.25s ease;
+  transition: color 0.25s ease;
 }
 
+/* No lift on hover: the custom cursor wraps the icon and needs it to
+   stay put. Touch devices (no custom cursor) still get the color change. */
 .corner-socials a:hover {
   color: var(--accent);
-  transform: translateY(-3px);
 }
 
 .corner-socials svg {
@@ -96,7 +95,7 @@
   height: 30px;
   margin-top: 7.5px;
   margin-bottom: 7.5px;
-  margin-left: 7.5px;
+  margin-left: 0px;
   margin-right: 7.5px;
 }
 

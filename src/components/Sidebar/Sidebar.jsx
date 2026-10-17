@@ -83,6 +83,7 @@ function Sidebar() {
           rel="noreferrer"
           aria-label="GitHub"
           title="GitHub"
+          data-magnetic
         >
           <svg viewBox="0 0 48 48" aria-hidden="true">
             <path
@@ -102,6 +103,7 @@ function Sidebar() {
           rel="noreferrer"
           aria-label="LinkedIn"
           title="LinkedIn"
+          data-magnetic
         >
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <rect
@@ -130,6 +132,7 @@ function Sidebar() {
           href="mailto:jithyaniketh@gmail.com"
           aria-label="Email"
           title="Email"
+          data-magnetic
         >
           <svg viewBox="0 0 64 64" aria-hidden="true">
             <rect
@@ -159,6 +162,7 @@ function Sidebar() {
           rel="noopener noreferrer"
           aria-label="View resume"
           title="Resume"
+          data-magnetic
         >
           <svg viewBox="0 0 64 64" aria-hidden="true">
             <path
