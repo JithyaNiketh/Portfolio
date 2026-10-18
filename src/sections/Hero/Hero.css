@@ -1,87 +1,228 @@
 .hero-section {
-  position: relative; /* positioning context for the DotField canvas */
+  position: relative;
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
+  min-height: 100svh;
+  display: block;
+  overflow: hidden;
+}
+
+/* Hero-only artwork. The site-wide DotField remains a separate, untouched layer. */
+.hero-visual {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  width: clamp(480px, 62vw, 1050px);
+  aspect-ratio: 520 / 360;
+  transform: translate(-50%, -50%);
+  opacity: 0.98;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero-orbit-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: hero-orbit-float 11s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.hero-orbit-node {
+  fill: var(--accent, #b6a0ff);
+  filter: drop-shadow(0 0 4px rgba(182, 160, 255, 0.72));
+  animation: hero-node-pulse 4.5s ease-in-out infinite;
+}
+
+.hero-orbit-node--right {
+  animation-delay: -2.25s;
+}
+
+.hero-orbit-endpoint {
+  fill: #b6a0ff;
+  opacity: 0.38;
+}
+
+.hero-orbit-endpoint--far {
+  opacity: 0.55;
+  filter: drop-shadow(0 0 3px rgba(182, 160, 255, 0.45));
 }
 
 .hero-title {
-  position: relative; /* keeps text above the canvas */
-  z-index: 1;
+  position: absolute;
+  top: clamp(88px, 21vh, 190px);
+  left: clamp(30px, 4.2vw, 76px);
+  z-index: 2;
+  width: auto;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
   align-items: flex-start;
-  width: 100%;
-}
-
-.hero-secondary {
-  position: relative; /* keeps text above the canvas */
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  align-items: flex-end;
-  width: 100%;
-}
-
-.hero-eyebrow {
-  color: var(--accent);
-  font-size: 12px;
-  letter-spacing: 3px;
 }
 
 .hero-section h1 {
-  margin: 24px 0;
-  font-size: clamp(64px, 10vw, 120px);
-  line-height: 0.95;
-  letter-spacing: 1px;
+  margin: 0;
+  font-size: clamp(64px, 5.3vw, 96px);
+  line-height: 0.94;
+  letter-spacing: 0.25px;
   font-family: "Montserrat", sans-serif;
   font-weight: 200;
 }
 
 .hero-accent {
-  color: var(--accent);
+  color: var(--accent, #b6a0ff);
+}
+
+.hero-secondary {
+  position: absolute;
+  right: clamp(28px, 5.2vw, 90px);
+  bottom: clamp(68px, 12.5vh, 124px);
+  z-index: 2;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  width: auto;
+  box-sizing: border-box;
 }
 
 .hero-description {
-  max-width: 480px;
-  color: var(--text-secondary);
-  font-size: 20px;
+  width: clamp(270px, 25vw, 420px);
+  max-width: 100%;
+  color: var(--text-secondary, #929292);
+  font-size: clamp(15px, 1.05vw, 18px);
 }
 
 .hero-description-title {
-  margin-bottom: 16px;
-  color: var(--text-primary);
-  font-size: clamp(24px, 2.5vw, 32px);
+  margin: 0 0 16px;
+  color: var(--text-primary, #f5f5f5);
+  font-size: clamp(25px, 1.85vw, 32px);
+  line-height: 1.2;
   font-weight: 500;
+}
+
+.hero-description p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.hero-description p + p {
+  margin-top: 16px;
+}
+
+@keyframes hero-orbit-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0) rotate(0.2deg);
+  }
+}
+
+@keyframes hero-node-pulse {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 1024px) {
+  .hero-visual {
+    width: clamp(480px, 68vw, 760px);
+    opacity: 0.84;
+  }
+
+  .hero-title {
+    top: clamp(100px, 18vh, 170px);
+    left: clamp(28px, 4vw, 48px);
+  }
+
+  .hero-section h1 {
+    font-size: clamp(60px, 6vw, 78px);
+  }
+
+  .hero-secondary {
+    right: clamp(28px, 4vw, 50px);
+    bottom: clamp(60px, 9vh, 88px);
+  }
+
+  .hero-description {
+    width: clamp(260px, 31vw, 350px);
+  }
 }
 
 @media (max-width: 768px) {
   .hero-section {
-    padding-top: 100px;
-    padding-bottom: 100px;
-    align-items: stretch;
+    min-height: 100svh;
+    min-height: max(100svh, 720px);
+  }
+
+  .hero-visual {
+    top: 49%;
+    width: min(112vw, 650px);
+    opacity: 0.58;
+  }
+
+  .hero-title {
+    top: 112px;
+    left: 24px;
   }
 
   .hero-section h1 {
-    font-size: clamp(52px, 11vw, 80px);
+    font-size: clamp(52px, 10vw, 72px);
+  }
+
+  .hero-secondary {
+    right: 24px;
+    bottom: 64px;
+    left: 24px;
   }
 
   .hero-description {
-    max-width: 420px;
+    width: min(100%, 400px);
+    margin-left: auto;
     font-size: 16px;
+  }
+
+  .hero-description-title {
+    font-size: 25px;
   }
 }
 
 @media (max-width: 420px) {
+  .hero-visual {
+    top: 48%;
+    width: min(120vw, 520px);
+    opacity: 0.48;
+  }
+
+  .hero-title {
+    top: 105px;
+    left: 20px;
+  }
+
   .hero-section h1 {
-    font-size: clamp(44px, 12vw, 60px);
+    font-size: clamp(46px, 11.5vw, 58px);
+  }
+
+  .hero-secondary {
+    right: 20px;
+    left: 20px;
+    bottom: 48px;
   }
 
   .hero-description {
     font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-orbit-art,
+  .hero-orbit-node {
+    animation: none;
   }
 }
