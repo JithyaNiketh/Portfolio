@@ -1,0 +1,13 @@
+/* Fixed, full-viewport backdrop behind the whole site. The canvas is only as
+   big as the screen (not the page), so cost stays the same on long pages.
+   It sits at z-index 0; .main-content gets z-index 1 (see Layout.css) so the
+   page always paints on top of it. */
+.dot-field {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}

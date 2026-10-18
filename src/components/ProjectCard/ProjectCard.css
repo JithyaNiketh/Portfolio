@@ -6,6 +6,7 @@
   border-radius: 8px;
   transition: border-color 0.2s ease;
   cursor: pointer;
+  z-index: 1;
 }
 
 .project-card:hover {
