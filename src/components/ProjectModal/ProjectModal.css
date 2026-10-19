@@ -86,19 +86,28 @@
   transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
 }
 
-.project-modal-close span {
-  display: block;
-  margin-top: -2px;
-  font-family: Arial, sans-serif;
-  font-size: 23px;
-  font-weight: 300;
+.project-modal-close > span {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
   line-height: 1;
+}
+
+.project-modal-close > span svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+  overflow: visible;
+}
+
+.project-modal-close > span svg:hover {
+  stroke: #000000;
 }
 
 .project-modal-close:hover {
   color: #101010;
   border-color: #b6a0ff;
-  background: #b6a0ff;
 }
 
 .project-modal-layout {

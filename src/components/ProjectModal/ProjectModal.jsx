@@ -175,6 +175,32 @@ function ProjectModal({ project, onClose }) {
       >
         <header className="project-modal-header">
           <span className="project-modal-label"><span /> PROJECT / OVERVIEW</span>
+          <button
+            type="button"
+            className="project-modal-close"
+            onClick={onClose}
+            aria-label="Close project details"
+            autoFocus
+          >
+            <span>
+              <svg
+                viewBox="0 0 24 24"
+                width="16"
+                height="16"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <path
+                  d="M5 5L19 19M19 5L5 19"
+                  stroke="#b6a0ff"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </span>
+          </button>
         </header>
 
         <div className="project-modal-layout">
