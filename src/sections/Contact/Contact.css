@@ -1,4 +1,3 @@
-
 .contact-content {
   max-width: 550px;
 }
@@ -13,6 +12,19 @@
   color: var(--accent);
   text-decoration: none;
   font-size: 18px;
+}
+
+.contact-socials {
+  display: none;
+  align-items: center;
+  gap: 22px;
+  margin-top: 36px;
+}
+
+.contact-socials svg {
+  display: block;
+  width: 25px;
+  height: 25px;
 }
 
 .site-footer {
@@ -34,4 +46,11 @@
 
 .site-footer a:hover {
   color: var(--accent);
+}
+
+/* On touch-first devices, show social links directly in Contact. */
+@media (hover: none), (pointer: coarse) {
+  .contact-socials {
+    display: flex;
+  }
 }

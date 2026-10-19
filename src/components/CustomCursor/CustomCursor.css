@@ -1,4 +1,3 @@
-
 .custom-cursor-enabled,
 .custom-cursor-enabled * {
   cursor: none !important;
@@ -13,9 +12,7 @@
   z-index: 100001;
   pointer-events: none;
   will-change: transform;
-  transition:
-    opacity 0.3s ease,
-    visibility 0.3s ease;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
 }
 
 .custom-cursor-dot {
@@ -50,4 +47,16 @@
 body.intro-playing .custom-cursor {
   opacity: 0;
   visibility: hidden;
+}
+
+/* Never show the custom cursor on touch/coarse-pointer devices. */
+@media (hover: none), (pointer: coarse) {
+  .custom-cursor {
+    display: none !important;
+  }
+
+  .custom-cursor-enabled,
+  .custom-cursor-enabled * {
+    cursor: auto !important;
+  }
 }

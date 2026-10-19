@@ -1,4 +1,3 @@
-
 .corner-nav {
   position: fixed;
   top: 40px;
@@ -36,7 +35,7 @@
 .corner-nav a::after {
   content: "";
   position: absolute;
-  left: 3px; /* tip lands at ~10px, the end of the line */
+  left: 3px;
   top: 50%;
   box-sizing: border-box;
   width: 6px;
@@ -46,9 +45,7 @@
   opacity: 0;
   transform: translateY(-50%) rotate(45deg) scale(0.7);
   transform-origin: center;
-  transition:
-    opacity 0.2s ease,
-    transform 0.2s ease;
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
 .corner-nav a:hover {
@@ -75,7 +72,8 @@
   gap: 20px;
 }
 
-.corner-socials a {
+.corner-socials a,
+.contact-socials a {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -83,7 +81,8 @@
   transition: color 0.25s ease;
 }
 
-.corner-socials a:hover {
+.corner-socials a:hover,
+.contact-socials a:hover {
   color: var(--accent);
 }
 
@@ -91,10 +90,7 @@
   display: block;
   width: 30px;
   height: 30px;
-  margin-top: 7.5px;
-  margin-bottom: 7.5px;
-  margin-left: 0px;
-  margin-right: 7.5px;
+  margin: 7.5px 7.5px 7.5px 0;
 }
 
 .back-to-top {
@@ -102,26 +98,20 @@
   right: 48px;
   bottom: 32px;
   z-index: 100;
-
   display: flex;
   align-items: center;
   gap: 10px;
-
   padding: 0;
   border: none;
   background: transparent;
-
   color: var(--text-secondary);
   font-family: "Montserrat", sans-serif;
   font-size: 10px;
   font-weight: 400;
   letter-spacing: 1.5px;
-
   cursor: pointer;
-
   opacity: 0;
   animation: backToTopFadeIn 0.3s ease forwards;
-
   transition: color 0.25s ease;
 }
 
@@ -140,15 +130,8 @@
 }
 
 @keyframes backToTopFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @media (max-width: 768px) {
@@ -201,5 +184,12 @@
     left: 14px;
     bottom: 18px;
     gap: 16px;
+  }
+}
+
+/* Touch-first devices use the social links in Contact instead of the sidebar. */
+@media (hover: none), (pointer: coarse) {
+  .corner-socials {
+    display: none !important;
   }
 }

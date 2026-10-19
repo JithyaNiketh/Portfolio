@@ -1,5 +1,5 @@
-
 import SectionTitle from "../../components/SectionTitle/SectionTitle";
+import SocialLinks from "../../components/SocialLinks/SocialLinks";
 import "./Contact.css";
 
 function Contact() {
@@ -12,17 +12,18 @@ function Contact() {
       />
 
       <div className="contact-content">
-
         <a
           className="contact-email"
           href="mailto:jithyaniketh@gmail.com"
         >
           jithyaniketh@gmail.com ↗
         </a>
+
+        <SocialLinks className="contact-socials" />
       </div>
 
       <footer className="site-footer">
-        <span>Made with love and lots of coffee. </span>
+        <span>Made with love and lots of coffee.</span>
       </footer>
     </section>
   );
