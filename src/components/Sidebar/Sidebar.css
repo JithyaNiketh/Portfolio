@@ -187,9 +187,19 @@
   }
 }
 
-/* Touch-first devices use the social links in Contact instead of the sidebar. */
 @media (hover: none), (pointer: coarse) {
   .corner-socials {
     display: none !important;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .corner-nav a {
+    cursor: pointer;
+    transform: none !important;
+  }
+
+  .corner-nav a:hover {
+    color: inherit;
   }
 }
