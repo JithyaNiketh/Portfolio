@@ -8,7 +8,6 @@ function ProjectModal({ project, onClose }) {
   useEffect(() => {
     if (!project) return;
 
-    // Save the page's current scroll position and styles.
     const scrollY = window.scrollY;
 
     const previousBodyStyles = {
@@ -23,7 +22,6 @@ function ProjectModal({ project, onClose }) {
     const previousHtmlOverflow =
       document.documentElement.style.overflow;
 
-    // Freeze the background page.
     document.documentElement.style.overflow = "hidden";
     document.body.style.position = "fixed";
     document.body.style.top = `-${scrollY}px`;
@@ -32,7 +30,6 @@ function ProjectModal({ project, onClose }) {
     document.body.style.width = "100%";
     document.body.style.overflow = "hidden";
 
-    // Close the modal with Escape.
     const handleKeyDown = (event) => {
       if (event.key === "Escape") {
         onClose();
@@ -41,7 +38,6 @@ function ProjectModal({ project, onClose }) {
 
     window.addEventListener("keydown", handleKeyDown);
 
-    // Animate the modal entrance.
     const context = gsap.context(() => {
       gsap.fromTo(
         ".project-modal-backdrop",
@@ -66,7 +62,6 @@ function ProjectModal({ project, onClose }) {
       );
     });
 
-    // Restore everything when the modal closes.
     return () => {
       context.revert();
 

@@ -167,7 +167,6 @@
   color: #171321;
 }
 
-/* Both buttons use exactly the same styling. */
 .project-modal-actions a.project-modal-secondary {
   background: transparent;
   border-color: var(--border);

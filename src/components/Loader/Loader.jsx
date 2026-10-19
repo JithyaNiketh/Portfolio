@@ -71,7 +71,6 @@ function Loader() {
         },
       });
 
-      // Draw J and A together
       tl.to("#letter-j", {
         strokeDashoffset: 0,
         duration: 0.65,
@@ -94,21 +93,16 @@ function Loader() {
         ease: "power2.out",
       }, 0.3);
 
-      // Show the full stop
       tl.to("#logo-dot", {
         scale: 1,
         duration: 0.2,
         ease: "back.out(2)",
       });
 
-      
-      
-      // Hold the completed logo briefly
       tl.to({}, { duration: 0.45 });
 
       tl.addLabel("cursor-handoff");
 
-      // Fade out JA
       tl.to(
         ".logo-strokes",
         {
@@ -119,7 +113,6 @@ function Loader() {
         "cursor-handoff"
       );
 
-      // Start continuously tracking the mouse
       tl.call(() => {
         const dot = loader.querySelector("#logo-dot");
 
@@ -137,7 +130,6 @@ function Loader() {
         gsap.ticker.add(handoffTicker);
       }, null, "cursor-handoff");
 
-      // Keep following the mouse during the handoff
       tl.to({}, {
         duration: 0.65,
         onComplete: () => {
@@ -148,7 +140,6 @@ function Loader() {
         },
       }, "cursor-handoff");
 
-      // Fade out the loader
       tl.to(loader, {
         autoAlpha: 0,
         duration: 0.35,

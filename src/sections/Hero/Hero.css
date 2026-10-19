@@ -1,3 +1,4 @@
+
 .hero-section {
   position: relative;
   min-height: 100vh;
@@ -6,7 +7,6 @@
   overflow: hidden;
 }
 
-/* Hero-only artwork. The site-wide DotField remains a separate, untouched layer. */
 .hero-visual {
   position: absolute;
   top: 50%;
@@ -61,13 +61,13 @@
   align-items: flex-start;
 }
 
-.hero-section h1 {
+.hero-section .hero-title h1 {
   margin: 0;
-  font-size: clamp(64px, 5.3vw, 96px);
-  line-height: 0.94;
-  letter-spacing: 0.25px;
+  font-size: clamp(6rem, 8vw, 10rem);
+  line-height: 0.82;
   font-family: "Montserrat", sans-serif;
   font-weight: 200;
+  letter-spacing: -0.01em;
 }
 
 .hero-accent {
@@ -115,6 +115,7 @@
   100% {
     transform: translate3d(0, 0, 0) rotate(0deg);
   }
+
   50% {
     transform: translate3d(0, -4px, 0) rotate(0.2deg);
   }
@@ -125,6 +126,7 @@
   100% {
     opacity: 0.72;
   }
+
   50% {
     opacity: 1;
   }
@@ -141,8 +143,8 @@
     left: clamp(28px, 4vw, 48px);
   }
 
-  .hero-section h1 {
-    font-size: clamp(60px, 6vw, 78px);
+  .hero-section .hero-title h1 {
+    font-size: clamp(6rem, 8vw, 10rem);
   }
 
   .hero-secondary {
@@ -172,8 +174,9 @@
     left: 24px;
   }
 
-  .hero-section h1 {
-    font-size: clamp(52px, 10vw, 72px);
+  .hero-section .hero-title h1 {
+    font-size: clamp(4rem, 13vw, 7rem);
+    line-height: 0.88;
   }
 
   .hero-secondary {
@@ -205,8 +208,9 @@
     left: 20px;
   }
 
-  .hero-section h1 {
-    font-size: clamp(46px, 11.5vw, 58px);
+  .hero-section .hero-title h1 {
+    font-size: clamp(3.5rem, 12vw, 5rem);
+    line-height: 0.88;
   }
 
   .hero-secondary {

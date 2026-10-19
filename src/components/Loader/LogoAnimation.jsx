@@ -3,7 +3,7 @@ function LogoAnimation() {
   return (
     <svg
       className="loader-svg"
-      viewBox="0 0 220 120"
+      viewBox="-48 0 220 120"
       xmlns="http://www.w3.org/2000/svg"
       role="img"
       aria-label="JA"

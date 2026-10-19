@@ -1,10 +1,9 @@
+
 .custom-cursor-enabled,
 .custom-cursor-enabled * {
   cursor: none !important;
 }
 
-/* A zero-size point that follows the mouse. The dot and the icon
-   are centered on it by GSAP (xPercent / yPercent). */
 .custom-cursor {
   position: fixed;
   top: 0;
@@ -14,7 +13,9 @@
   z-index: 100001;
   pointer-events: none;
   will-change: transform;
-  transition: opacity 0.3s ease, visibility 0.3s ease;
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease;
 }
 
 .custom-cursor-dot {
@@ -28,7 +29,6 @@
   background-color: #b6a0ff;
 }
 
-/* Copy of the hovered icon, drawn inside the circle in black. */
 .custom-cursor-icon {
   position: absolute;
   top: 0;
@@ -38,10 +38,13 @@
   justify-content: center;
   opacity: 0;
   color: #000;
+  pointer-events: none;
 }
 
 .custom-cursor-icon svg {
   display: block;
+  overflow: visible;
+  color: #000;
 }
 
 body.intro-playing .custom-cursor {

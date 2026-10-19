@@ -10,7 +10,6 @@ function HeroVisual() {
         focusable="false"
       >
         <defs>
-          {/* Subtle illumination from the upper-left */}
           <radialGradient
             id="hero-sphere-fill"
             cx="28%"
@@ -23,7 +22,6 @@ function HeroVisual() {
             <stop offset="100%" stopColor="#0f0f0f" />
           </radialGradient>
 
-          {/* Soft, restrained rim lighting */}
           <linearGradient
             id="hero-sphere-rim"
             x1="177"
@@ -64,7 +62,6 @@ function HeroVisual() {
             />
           </linearGradient>
 
-          {/* Orbit fades at both ends and brightens near the planet */}
           <linearGradient
             id="hero-orbit-gradient"
             x1="-40"
@@ -84,7 +81,6 @@ function HeroVisual() {
             <stop offset="100%" stopColor="#b6a0ff" stopOpacity="0" />
           </linearGradient>
 
-          {/* Minimal glow to avoid a strong halo */}
           <filter
             id="hero-sphere-glow"
             x="-60%"
@@ -110,7 +106,6 @@ function HeroVisual() {
           </clipPath>
         </defs>
 
-        {/* Very subtle atmospheric rim */}
         <circle
           className="hero-sphere-halo"
           cx="260"
@@ -123,7 +118,6 @@ function HeroVisual() {
           opacity="0.55"
         />
 
-        {/* Soft orbit glow */}
         <path
           d="M -40 310 L 560 50"
           fill="none"
@@ -133,7 +127,6 @@ function HeroVisual() {
           opacity="0.35"
         />
 
-        {/* Orbit behind the planet */}
         <path
           d="M -40 310 L 560 50"
           fill="none"
@@ -141,7 +134,6 @@ function HeroVisual() {
           strokeWidth="0.9"
         />
 
-        {/* Planet with a dark shadow hemisphere */}
         <circle
           cx="260"
           cy="180"
@@ -151,36 +143,6 @@ function HeroVisual() {
           strokeWidth="0.85"
         />
 
-        {/* Restrained highlights on the upper-left surface */}
-        <g clipPath="url(#hero-sphere-clip)">
-          <ellipse
-            cx="223"
-            cy="143"
-            rx="64"
-            ry="53"
-            fill="#b6a0ff"
-            opacity="0.022"
-          />
-
-          <ellipse
-            cx="213"
-            cy="135"
-            rx="49"
-            ry="41"
-            fill="#ded5ff"
-            opacity="0.009"
-          />
-
-          <path
-            d="M 177 204 C 166 168, 188 120, 226 100 C 246 90, 267 90, 282 95"
-            fill="none"
-            stroke="#d8ccff"
-            strokeWidth="0.8"
-            strokeOpacity="0.035"
-          />
-        </g>
-
-        {/* Orbit crossing the front of the planet */}
         <path
           d="M -40 310 L 560 50"
           fill="none"
@@ -188,32 +150,31 @@ function HeroVisual() {
           strokeWidth="0.95"
         />
 
-        {/* Orbital points */}
         <circle
           className="hero-orbit-node hero-orbit-node--left"
-          cx="177"
-          cy="216"
-          r="2.1"
+          cx="168.4"
+          cy="220"
+          r="2.25"
         />
 
         <circle
           className="hero-orbit-node hero-orbit-node--right"
-          cx="343"
-          cy="144"
-          r="2.1"
+          cx="352"
+          cy="140"
+          r="2.25"
         />
 
         <circle
           className="hero-orbit-endpoint"
           cx="35"
-          cy="275"
+          cy="277.5"
           r="1.35"
         />
 
         <circle
           className="hero-orbit-endpoint hero-orbit-endpoint--far"
           cx="480"
-          cy="84"
+          cy="84.5"
           r="1.35"
         />
       </svg>

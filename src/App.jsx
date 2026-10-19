@@ -8,10 +8,6 @@ import Contact from "./sections/Contact/Contact";
 import Loader from "./components/Loader/Loader";
 import CustomCursor from "./components/CustomCursor/CustomCursor";
 
-import { useEffect } from "react";
-import { useLenis } from "lenis/react";
-
-
 function App() {
 
   return (

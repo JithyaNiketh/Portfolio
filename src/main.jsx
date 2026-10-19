@@ -19,7 +19,6 @@ createRoot(document.getElementById("root")).render(
         anchors: true,
         respectReducedMotion: false,
       }}
-      
     >
       <App />
     </ReactLenis>

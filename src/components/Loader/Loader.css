@@ -1,3 +1,4 @@
+
 .site-loader {
   position: fixed;
   inset: 0;
@@ -10,6 +11,12 @@
 
 .loader-mark {
   width: clamp(400px, 24vw, 400px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  left: 0;
+  transform: translateX(0);
 }
 
 .loader-svg {
@@ -17,6 +24,8 @@
   width: 100%;
   height: auto;
   overflow: visible;
+  transform: translateX(0);
+  margin-left: 0;
 }
 
 .loader-origin {

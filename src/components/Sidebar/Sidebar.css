@@ -83,8 +83,6 @@
   transition: color 0.25s ease;
 }
 
-/* No lift on hover: the custom cursor wraps the icon and needs it to
-   stay put. Touch devices (no custom cursor) still get the color change. */
 .corner-socials a:hover {
   color: var(--accent);
 }

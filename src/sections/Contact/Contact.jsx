@@ -17,7 +17,7 @@ function Contact() {
           className="contact-email"
           href="mailto:jithyaniketh@gmail.com"
         >
-          Email ↗
+          jithyaniketh@gmail.com ↗
         </a>
       </div>
 

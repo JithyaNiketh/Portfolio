@@ -19,7 +19,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  height: 21px;      /* odd integer height keeps the 1px line on a pixel row */
+  height: 21px;
   line-height: 21px;
   color: var(--text-primary);
   text-decoration: none;
