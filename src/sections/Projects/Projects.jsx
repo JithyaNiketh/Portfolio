@@ -38,6 +38,7 @@ const projects = [
       "Task creation and management",
       "Task tracking across workflow stages",
     ],
+    liveUrl: "https://jithyaniketh.github.io/TaskFlow/",
   },
   {
     title: "Web Automation Agent",
